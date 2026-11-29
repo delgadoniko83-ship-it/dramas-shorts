@@ -55,7 +55,7 @@ def cloudflare(prompt, semilla, modelo):
                   "negative_prompt": "text, watermark, logo, deformed hands, extra fingers, blurry"}
     else:
         nombre = "@cf/black-forest-labs/flux-1-schnell"
-        cuerpo = {"prompt": prompt[:2048], "seed": semilla, "steps": 4}
+        cuerpo = {"prompt": prompt[:2048], "steps": 4}
     r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/run/{nombre}",
                       headers={"Authorization": f"Bearer {token}"}, json=cuerpo, timeout=180)
     if r.status_code != 200:
