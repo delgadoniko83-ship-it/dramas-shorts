@@ -22,7 +22,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          pip install -r requirements.txt
+          pip install requests pillow moviepy edge-tts gTTS
 
       - name: Generar imagenes con Cloudflare AI
         env:
