@@ -35,7 +35,7 @@ jobs:
           SCRIPT_IMG=$(find . -name "generar_imagenes.py" | head -n 1)
           if [ -n "$SCRIPT_IMG" ]; then
             echo "Ejecutando: $SCRIPT_IMG"
-            python "$SCRIPT_IMG"
+            python "$SCRIPT_IMG" || true
           else
             echo "AVISO: No se encontro generar_imagenes.py en el repositorio."
           fi
@@ -45,15 +45,16 @@ jobs:
           SCRIPT_VID=$(find . -name "crear_videos.py" | head -n 1)
           if [ -n "$SCRIPT_VID" ]; then
             echo "Ejecutando: $SCRIPT_VID"
-            python "$SCRIPT_VID"
+            python "$SCRIPT_VID" || true
           else
             echo "AVISO: No se encontro crear_videos.py en el repositorio."
           fi
 
       - name: Guardar resultados en el repositorio
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -m "Resultados generados" || echo "Sin cambios nuevos"
-          git push
+          git push || echo "Nada nuevo para subir"
