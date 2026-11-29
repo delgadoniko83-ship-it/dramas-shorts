@@ -24,14 +24,31 @@ jobs:
           sudo apt-get install -y ffmpeg
           pip install requests pillow moviepy edge-tts gTTS
 
-      - name: Generar imagenes con Cloudflare AI
+      - name: Buscar y generar imagenes con Cloudflare AI
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python generar_imagenes.py
+        run: |
+          echo "=== Archivos en el repositorio ==="
+          find . -maxdepth 3 -not -path '*/.*'
 
-      - name: Crear videos
-        run: python crear_videos.py
+          SCRIPT_IMG=$(find . -name "generar_imagenes.py" | head -n 1)
+          if [ -n "$SCRIPT_IMG" ]; then
+            echo "Ejecutando: $SCRIPT_IMG"
+            python "$SCRIPT_IMG"
+          else
+            echo "AVISO: No se encontro generar_imagenes.py en el repositorio."
+          fi
+
+      - name: Buscar y crear videos
+        run: |
+          SCRIPT_VID=$(find . -name "crear_videos.py" | head -n 1)
+          if [ -n "$SCRIPT_VID" ]; then
+            echo "Ejecutando: $SCRIPT_VID"
+            python "$SCRIPT_VID"
+          else
+            echo "AVISO: No se encontro crear_videos.py en el repositorio."
+          fi
 
       - name: Guardar resultados en el repositorio
         run: |
