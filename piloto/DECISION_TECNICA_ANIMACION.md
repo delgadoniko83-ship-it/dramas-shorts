@@ -51,3 +51,18 @@ Antes de enviar cualquier referencia fuera del repositorio o usar un proveedor r
 ## Próxima tarea
 
 Identificar un entorno de inferencia gratuito y utilizable desde el flujo actual. Si no existe una opción verificable sin GPU remota ni créditos, detener la generación y presentar las alternativas reales al usuario en vez de producir un montaje engañoso.
+
+
+## Opciones gratuitas de cómputo revisadas
+
+### Google Colab gratuito
+
+Google confirma que ofrece acceso sin coste a GPU/TPU, pero los recursos no están garantizados, los límites cambian y el acceso a GPU puede ser muy limitado. Por tanto, no se puede prometer que esté disponible para renderizar una toma cuando se necesite. No se conectará como servicio permanente ni se comprará saldo.
+
+### Kaggle Notebooks
+
+La documentación oficial de Kaggle describe acceso gratuito a GPU, incluida Tesla P100, con disponibilidad limitada y posible cola. Es una alternativa para investigar una prueba pequeña, pero no se ha demostrado que la memoria de esa GPU alcance para los modelos de video seleccionados. No descargar pesos ni subir referencias hasta verificar memoria real, licencia y compatibilidad.
+
+### Conclusión
+
+Hay opciones de cómputo gratuito ocasional, pero ninguna garantiza una GPU con memoria suficiente para los motores de mayor calidad. La siguiente prueba técnica debe ser solo un diagnóstico de hardware en un notebook gratuito, sin cargar imágenes personales ni ejecutar generación. Si el hardware no alcanza, se detiene ahí; no se activa un servicio pago.
