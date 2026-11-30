@@ -28,6 +28,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy pillow requests edge-tts
 
+      - name: Validar continuidad y preparar piloto animado
+        run: python preparar_piloto.py
+
+      - name: Ejecutar pruebas unitarias del piloto
+        run: python -m unittest discover -s tests -v
+
       - name: Generar imagenes de prueba del episodio 1
         run: python generar_imagenes.py --proveedor prueba --solo 1
 
