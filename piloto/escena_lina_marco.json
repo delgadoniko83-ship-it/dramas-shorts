@@ -4,7 +4,10 @@
   "duracion_objetivo_segundos": 12,
   "formato": "9:16",
   "objetivo": "probar actuación facial y corporal, dos voces diferenciadas y sincronización labial",
-  "personajes": ["lina_shen", "marco_han"],
+  "personajes": [
+    "lina_shen",
+    "marco_han"
+  ],
   "escenas": [
     {
       "plano": 1,
@@ -12,8 +15,16 @@
       "encuadre": "plano medio de Lina entrando al salón",
       "accion": "Lina avanza dos pasos, se detiene y levanta ligeramente el mentón",
       "emocion": "seguridad con dolor contenido",
-      "dialogo": {"personaje": "lina_shen", "texto": "Buenas noches, Marco. ¿Me extrañaste?"},
-      "actuacion": ["parpadeo natural", "mirada fija", "movimiento de labios sincronizado", "leve giro de cabeza"]
+      "dialogo": {
+        "personaje": "lina_shen",
+        "texto": "Buenas noches, Marco. ¿Me extrañaste?"
+      },
+      "actuacion": [
+        "parpadeo natural",
+        "mirada fija",
+        "movimiento de labios sincronizado",
+        "leve giro de cabeza"
+      ]
     },
     {
       "plano": 2,
@@ -21,8 +32,16 @@
       "encuadre": "primer plano de Marco",
       "accion": "Marco retrocede medio paso; la copa tiembla en su mano",
       "emocion": "sorpresa y miedo",
-      "dialogo": {"personaje": "marco_han", "texto": "No... tú no puedes estar viva."},
-      "actuacion": ["ojos se abren", "cejas se elevan", "respiracion visible", "labios sincronizados"]
+      "dialogo": {
+        "personaje": "marco_han",
+        "texto": "No... tú no puedes estar viva."
+      },
+      "actuacion": [
+        "ojos se abren",
+        "cejas se elevan",
+        "respiracion visible",
+        "labios sincronizados"
+      ]
     },
     {
       "plano": 3,
@@ -30,8 +49,15 @@
       "encuadre": "plano sobre el hombro de Marco hacia Lina",
       "accion": "Lina da un paso hacia él y toca el colgante de jade",
       "emocion": "frialdad y determinacion",
-      "dialogo": {"personaje": "lina_shen", "texto": "Eso fue lo que te hicieron creer."},
-      "actuacion": ["mano sube al colgante", "mirada sostenida", "movimiento de labios sincronizado"]
+      "dialogo": {
+        "personaje": "lina_shen",
+        "texto": "Eso fue lo que te hicieron creer."
+      },
+      "actuacion": [
+        "mano sube al colgante",
+        "mirada sostenida",
+        "movimiento de labios sincronizado"
+      ]
     },
     {
       "plano": 4,
@@ -39,8 +65,15 @@
       "encuadre": "primer plano alternado de ambos",
       "accion": "Marco baja la copa; Lina no aparta la mirada",
       "emocion": "tension y cliffhanger",
-      "dialogo": {"personaje": "marco_han", "texto": "Lina..."},
-      "actuacion": ["voz entrecortada", "microexpresion de culpa", "corte a negro al final"]
+      "dialogo": {
+        "personaje": "marco_han",
+        "texto": "Lina..."
+      },
+      "actuacion": [
+        "voz entrecortada",
+        "microexpresion de culpa",
+        "corte a negro al final"
+      ]
     }
   ],
   "audio": {
@@ -56,5 +89,10 @@
     "hay gestos corporales visibles y expresiones emocionales",
     "no hay saltos de identidad entre planos",
     "el video final dura entre 10 y 14 segundos"
-  ]
+  ],
+  "referencias_visuales": {
+    "lina_shen": "assets/referencias/personajes/lina/file_00000000a5808212befacf9c59195796.png",
+    "marco_han": "assets/referencias/personajes/marco/file_00000000eedc8212aa42b9e5204253ee.png",
+    "nota": "Usar estas rutas exactas como referencias de identidad. No sustituir ni inventar nombres de archivos."
+  }
 }
