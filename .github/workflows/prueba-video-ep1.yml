@@ -28,6 +28,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy pillow requests edge-tts
 
+      - name: Inspeccionar capacidad para animacion real (sin descargas)
+        run: |
+          mkdir -p evidencia
+          python comprobar_entorno_animacion.py --output evidencia/capacidad_animacion.json
+
       - name: Validar continuidad y preparar piloto animado
         run: python preparar_piloto.py
 
