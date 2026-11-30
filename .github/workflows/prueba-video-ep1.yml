@@ -1,17 +1,15 @@
-name: Prueba tecnica video episodio 1
+name: Diagnostico de animacion real (sin video de relleno)
 
 on:
-  push:
-    branches:
-      - prueba-video-ep1
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  prueba-video:
+  diagnostico:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -21,43 +19,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Instalar FFmpeg y dependencias
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --upgrade pip
-          pip install numpy pillow requests edge-tts
-
       - name: Inspeccionar capacidad para animacion real (sin descargas)
         run: |
           mkdir -p evidencia
           python comprobar_entorno_animacion.py --output evidencia/capacidad_animacion.json
 
-      - name: Validar continuidad y preparar piloto animado
+      - name: Validar continuidad y preparar piloto
         run: python preparar_piloto.py
 
-      - name: Ejecutar pruebas unitarias del piloto
+      - name: Ejecutar pruebas unitarias
         run: python -m unittest discover -s tests -v
 
-      - name: Generar imagenes de prueba del episodio 1
-        run: python generar_imagenes.py --proveedor prueba --solo 1
-
-      - name: Montar video vertical de prueba
-        run: python crear_videos.py --solo 1 --tts simulado --preset ultrafast
-
-      - name: Validar calidad tecnica del video
-        run: python control_calidad_video.py --episodio 1 --video-dir salida_prueba --image-dir imagenes
-
-      - name: Preparar evidencia
-        run: |
-          mkdir -p evidencia
-          cp salida_prueba/ep01.mp4 evidencia/DRAMASHORTS_EP01_PRUEBA.mp4
-          cp salida_prueba/ep01.srt evidencia/DRAMASHORTS_EP01_PRUEBA.srt
-
-      - name: Guardar video y subtitulos como artefactos
+      - name: Guardar diagnostico
         uses: actions/upload-artifact@v4
         with:
-          name: dramashorts-episodio-01-prueba
-          path: evidencia/*
+          name: diagnostico-capacidad-animacion
+          path: evidencia/capacidad_animacion.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
