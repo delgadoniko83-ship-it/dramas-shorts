@@ -33,4 +33,4 @@ Hombre adulto de 30 años, cabello castaño oscuro ondulado, ojos marrones y gaf
 - Las imágenes fijas son solo assets de referencia: no deben presentarse como animación.
 
 ## Estado honesto
-Las imágenes de concepto creadas en la conversación sirven para revisar la dirección visual, pero todavía no están guardadas como archivos del repositorio. No se ha generado un MP4 animado con movimiento corporal ni voces. El siguiente paso técnico es incorporar los archivos maestros aprobados y conectarlos a un motor de animación real, sin activar servicios de pago ni enviar assets a terceros sin autorización.
+Las imágenes de concepto creadas en la conversación sirven para revisar la dirección visual, pero todavía no están guardadas como archivos del repositorio. No se ha generado un MP4 animado con movimiento corporal ni voces. El escenario maestro ya está cargado y vinculado en el manifiesto del piloto. El siguiente paso es preparar los cuatro fotogramas clave descritos en PLAN_PRODUCCION_EP01.md y después probar movimiento real con una sola toma, sin activar servicios de pago ni enviar assets a terceros sin autorización.
