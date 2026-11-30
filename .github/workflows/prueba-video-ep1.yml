@@ -1,0 +1,50 @@
+name: Prueba tecnica video episodio 1
+
+on:
+  push:
+    branches:
+      - prueba-video-ep1
+
+permissions:
+  contents: read
+
+jobs:
+  prueba-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar FFmpeg y dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install numpy pillow requests edge-tts
+
+      - name: Generar imagenes de prueba del episodio 1
+        run: python generar_imagenes.py --proveedor prueba --solo 1
+
+      - name: Montar video vertical de prueba
+        run: python crear_videos.py --solo 1 --tts simulado --preset ultrafast
+
+      - name: Verificar archivo de video
+        run: |
+          test -s salida_prueba/ep01.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 salida_prueba/ep01.mp4
+          mkdir -p evidencia
+          cp salida_prueba/ep01.mp4 evidencia/DRAMASHORTS_EP01_PRUEBA.mp4
+
+      - name: Guardar video como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: dramashorts-episodio-01-prueba
+          path: evidencia/DRAMASHORTS_EP01_PRUEBA.mp4
+          if-no-files-found: error
+          retention-days: 7
