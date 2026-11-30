@@ -77,7 +77,7 @@ def main():
         raise SystemExit(1)
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     plan = construir_plan(personajes, escena, duracion)
-    args.salida.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.salida.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK: {len(plan['planos'])} planos, {duracion:g}s, {len(plan['personajes'])} personajes.")
     print(f"Plan listo: {args.salida}")
     print("NOTA: esto valida y prepara la producción; todavía no genera un MP4 animado.")
