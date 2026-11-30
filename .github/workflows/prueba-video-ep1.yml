@@ -34,17 +34,19 @@ jobs:
       - name: Montar video vertical de prueba
         run: python crear_videos.py --solo 1 --tts simulado --preset ultrafast
 
-      - name: Verificar archivo de video
+      - name: Validar calidad tecnica del video
+        run: python control_calidad_video.py --episodio 1 --video-dir salida_prueba --image-dir imagenes
+
+      - name: Preparar evidencia
         run: |
-          test -s salida_prueba/ep01.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 salida_prueba/ep01.mp4
           mkdir -p evidencia
           cp salida_prueba/ep01.mp4 evidencia/DRAMASHORTS_EP01_PRUEBA.mp4
+          cp salida_prueba/ep01.srt evidencia/DRAMASHORTS_EP01_PRUEBA.srt
 
-      - name: Guardar video como artefacto descargable
+      - name: Guardar video y subtitulos como artefactos
         uses: actions/upload-artifact@v4
         with:
           name: dramashorts-episodio-01-prueba
-          path: evidencia/DRAMASHORTS_EP01_PRUEBA.mp4
+          path: evidencia/*
           if-no-files-found: error
           retention-days: 7
