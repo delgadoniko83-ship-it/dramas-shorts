@@ -1,0 +1,60 @@
+{
+  "titulo": "¿Lina?",
+  "serie": "La Heredera de Ceniza",
+  "duracion_objetivo_segundos": 12,
+  "formato": "9:16",
+  "objetivo": "probar actuación facial y corporal, dos voces diferenciadas y sincronización labial",
+  "personajes": ["lina_shen", "marco_han"],
+  "escenas": [
+    {
+      "plano": 1,
+      "duracion_segundos": 3,
+      "encuadre": "plano medio de Lina entrando al salón",
+      "accion": "Lina avanza dos pasos, se detiene y levanta ligeramente el mentón",
+      "emocion": "seguridad con dolor contenido",
+      "dialogo": {"personaje": "lina_shen", "texto": "Buenas noches, Marco. ¿Me extrañaste?"},
+      "actuacion": ["parpadeo natural", "mirada fija", "movimiento de labios sincronizado", "leve giro de cabeza"]
+    },
+    {
+      "plano": 2,
+      "duracion_segundos": 3,
+      "encuadre": "primer plano de Marco",
+      "accion": "Marco retrocede medio paso; la copa tiembla en su mano",
+      "emocion": "sorpresa y miedo",
+      "dialogo": {"personaje": "marco_han", "texto": "No... tú no puedes estar viva."},
+      "actuacion": ["ojos se abren", "cejas se elevan", "respiracion visible", "labios sincronizados"]
+    },
+    {
+      "plano": 3,
+      "duracion_segundos": 3,
+      "encuadre": "plano sobre el hombro de Marco hacia Lina",
+      "accion": "Lina da un paso hacia él y toca el colgante de jade",
+      "emocion": "frialdad y determinacion",
+      "dialogo": {"personaje": "lina_shen", "texto": "Eso fue lo que te hicieron creer."},
+      "actuacion": ["mano sube al colgante", "mirada sostenida", "movimiento de labios sincronizado"]
+    },
+    {
+      "plano": 4,
+      "duracion_segundos": 3,
+      "encuadre": "primer plano alternado de ambos",
+      "accion": "Marco baja la copa; Lina no aparta la mirada",
+      "emocion": "tension y cliffhanger",
+      "dialogo": {"personaje": "marco_han", "texto": "Lina..."},
+      "actuacion": ["voz entrecortada", "microexpresion de culpa", "corte a negro al final"]
+    }
+  ],
+  "audio": {
+    "idioma": "español latino",
+    "voces": "una identidad vocal por personaje, mantenerla entre episodios",
+    "ambiente": "salon elegante, murmullo distante, copa de cristal",
+    "musica": "tension orquestal original, discreta bajo los dialogos"
+  },
+  "criterios_de_aprobacion": [
+    "se distinguen claramente Lina y Marco",
+    "ambos hablan con voces diferentes",
+    "los labios se mueven durante cada dialogo",
+    "hay gestos corporales visibles y expresiones emocionales",
+    "no hay saltos de identidad entre planos",
+    "el video final dura entre 10 y 14 segundos"
+  ]
+}
