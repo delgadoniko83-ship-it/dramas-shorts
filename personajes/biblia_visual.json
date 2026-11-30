@@ -1,0 +1,37 @@
+{
+  "proyecto": "DramaShorts",
+  "serie": "La Heredera de Ceniza",
+  "estilo": {
+    "direccion": "anime cinematografico de drama",
+    "acabado": "ilustracion de alta calidad, sombreado detallado, iluminacion cinematografica",
+    "continuidad": "mantener identidad, proporciones, vestuario y accesorios entre planos",
+    "formato": "vertical 9:16"
+  },
+  "personajes": {
+    "lina_shen": {
+      "nombre": "Lina Shen",
+      "edad": 25,
+      "rasgos_fijos": ["mujer adulta", "rostro ovalado", "ojos ambar", "lunar pequeño bajo el ojo izquierdo", "cabello negro largo y ondulado"],
+      "vestuario_piloto": ["vestido de novia blanco de encaje", "velo blanco", "colgante de jade blanco en forma de media luna con cordon rojo"],
+      "personalidad_en_escena": ["dolor contenido", "determinacion", "mirada intensa"],
+      "voz": {"idioma": "español latino", "perfil": "femenina adulta, serena pero emocional"},
+      "reglas": ["no cambiar el lunar de lado", "no cambiar ojos ni peinado", "no sustituir el colgante", "no alterar edad aparente"]
+    },
+    "marco_han": {
+      "nombre": "Marco Han",
+      "edad": 30,
+      "rasgos_fijos": ["hombre adulto", "cabello castaño oscuro ondulado", "ojos marrones", "gafas finas doradas"],
+      "vestuario_piloto": ["traje azul marino"],
+      "personalidad_en_escena": ["sorpresa", "culpa", "nerviosismo"],
+      "voz": {"idioma": "español latino", "perfil": "masculina adulta, tono bajo y vacilante"},
+      "reglas": ["conservar gafas y peinado", "no cambiar color del traje", "no alterar edad aparente"]
+    }
+  },
+  "control_calidad_visual": [
+    "rostro reconocible en todos los planos",
+    "anatomia y manos plausibles",
+    "vestuario y accesorios constantes",
+    "emociones legibles",
+    "sin texto accidental ni marcas de agua"
+  ]
+}
