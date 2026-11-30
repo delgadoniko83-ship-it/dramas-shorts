@@ -93,6 +93,8 @@
   "referencias_visuales": {
     "lina_shen": "assets/referencias/personajes/lina/file_00000000a5808212befacf9c59195796.png",
     "marco_han": "assets/referencias/personajes/marco/file_00000000eedc8212aa42b9e5204253ee.png",
-    "nota": "Usar estas rutas exactas como referencias de identidad. No sustituir ni inventar nombres de archivos."
+    "nota": "Usar estas rutas exactas como referencias de identidad. No sustituir ni inventar nombres de archivos.",
+    "escenario_principal": "assets/referencias/escenarios/1796073171274.jpg",
+    "nota_escenario": "El archivo del salón quedó subido correctamente con nombre automático del teléfono. Conservar este nombre exacto; no es necesario renombrarlo."
   }
 }
