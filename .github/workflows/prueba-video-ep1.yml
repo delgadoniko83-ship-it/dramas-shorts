@@ -1,0 +1,39 @@
+name: Diagnostico de animacion real (sin video de relleno)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Inspeccionar capacidad para animacion real (sin descargas)
+        run: |
+          mkdir -p evidencia
+          python comprobar_entorno_animacion.py --output evidencia/capacidad_animacion.json
+
+      - name: Validar continuidad y preparar piloto
+        run: python preparar_piloto.py
+
+      - name: Ejecutar pruebas unitarias
+        run: python -m unittest discover -s tests -v
+
+      - name: Guardar diagnostico
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-capacidad-animacion
+          path: evidencia/capacidad_animacion.json
+          if-no-files-found: error
+          retention-days: 14

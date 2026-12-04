@@ -1,60 +1,17 @@
-name: Generar Videos Dramas Shorts
+name: Generar Videos Dramas Shorts (BLOQUEADO)
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Flujo antiguo desactivado de forma segura.
+# No descarga dependencias, no llama a proveedores externos,
+# no procesa imágenes y no genera ni publica videos.
+permissions: {}
 
 jobs:
-  producir:
+  bloqueado:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar archivos del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Instalar herramientas y librerias
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          pip install requests pillow moviepy edge-tts gTTS
-
-      - name: Buscar y generar imagenes con Cloudflare AI
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          echo "=== Archivos en el repositorio ==="
-          find . -maxdepth 3 -not -path '*/.*'
-
-          SCRIPT_IMG=$(find . -name "generar_imagenes.py" | head -n 1)
-          if [ -n "$SCRIPT_IMG" ]; then
-            echo "Ejecutando: $SCRIPT_IMG"
-            python "$SCRIPT_IMG" || true
-          else
-            echo "AVISO: No se encontro generar_imagenes.py en el repositorio."
-          fi
-
-      - name: Buscar y crear videos
-        run: |
-          SCRIPT_VID=$(find . -name "crear_videos.py" | head -n 1)
-          if [ -n "$SCRIPT_VID" ]; then
-            echo "Ejecutando: $SCRIPT_VID"
-            python "$SCRIPT_VID" || true
-          else
-            echo "AVISO: No se encontro crear_videos.py en el repositorio."
-          fi
-
-      - name: Guardar resultados en el repositorio
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Resultados generados" || echo "Sin cambios nuevos"
-          git push || echo "Nada nuevo para subir"
+      - name: Flujo desactivado
+        run: echo "Este flujo antiguo está bloqueado. No se ejecutó ninguna descarga ni generación."
